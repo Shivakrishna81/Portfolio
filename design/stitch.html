@@ -1,0 +1,759 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiv Patel — Backend &amp; AI Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37be808cfac4c180===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7CBBE',
+        'on-primary': '#22342A',
+        'primary-container': '#394B40',
+        'on-primary-container': '#D3E8D9',
+        'secondary': '#C1C8C2',
+        'on-secondary': '#2B322D',
+        'secondary-container': '#434B46',
+        'on-secondary-container': '#DDE4DD',
+        'background': '#131413',
+        'on-background': '#E4E2E0',
+        'surface': '#131413',
+        'surface-container-lowest': '#0D0E0D',
+        'surface-container-low': '#1B1C1B',
+        'surface-container': '#1F201F',
+        'surface-container-high': '#292A29',
+        'on-surface': '#E4E2E0',
+        'on-surface-variant': '#C3C8C2',
+        'outline': '#8D928D',
+        'outline-variant': '#434844',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Baskervville"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-sans': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-sans-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'orbit-slow': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'orbit-slow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'orbit-slow': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle architectural dot matrix background */
+    .bg-dot-matrix {
+      background-image: radial-gradient(rgba(195, 200, 194, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Calm orbital engineering motion */
+    @keyframes orbitClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCounter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes nodeDrift {
+      0%, 100% { transform: translateY(0px); opacity: 0.75; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .orbit-cw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitClockwise 36s linear infinite;
+    }
+    .orbit-ccw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitCounter 48s linear infinite;
+    }
+    .node-drift {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodeDrift 6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-cw, .orbit-ccw, .node-drift {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface/90 border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#hero" class="font-display text-title-lg text-on-surface tracking-tight hover:text-primary transition-colors duration-state-change">
+          Shiv Patel
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#experience" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Experience</a>
+          <a href="#projects" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Projects</a>
+          <a href="#about" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+          <a href="#contact" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-outline">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block" aria-hidden="true"></span>
+            Open to opportunities
+          </span>
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <nav id="mobile-menu" hidden aria-label="Mobile navigation" class="md:hidden border-t border-outline-variant bg-surface-container-lowest px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#experience" class="font-body text-body-md text-on-surface-variant py-gutter-xs hover:text-on-surface">Experience</a>
+        <a href="#projects" class="font-body text-body-md text-on-surface-variant py-gutter-xs hover:text-on-surface">Projects</a>
+        <a href="#about" class="font-body text-body-md text-on-surface-variant py-gutter-xs hover:text-on-surface">About</a>
+        <a href="#contact" class="font-body text-body-md text-on-surface-variant py-gutter-xs hover:text-on-surface">Contact</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section with Swirling Orbital Particle Motion Background -->
+      <section id="hero" class="relative overflow-hidden bg-surface-container-lowest">
+        <!-- Swirling Orbital & Neural Vortex Canvas -->
+        <canvas id="vortex-bg" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        <!-- Soft radial scrim on the left so hero text stays crisp and readable -->
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/80 to-transparent" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-page-margin py-section-lg lg:py-28">
+          <div class="max-w-2xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-primary" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">auto_awesome</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">
+                Backend &amp; AI Engineer · 3 Yrs Exp
+              </span>
+            </div>
+
+            <h1 class="text-balance flex flex-col">
+              <span data-design-text-token="display-sans" class="font-headline text-display-sans-mobile md:text-display-sans text-on-surface">
+                Engineering reliable
+              </span>
+              <span data-design-text-token="display-lg" class="font-display italic text-display-lg-mobile md:text-display-lg text-primary">
+                AI &amp; backend systems
+              </span>
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Hi, I&#39;m Shiv Patel. I build fault-tolerant backend services, LLM-powered AI pipelines, and low-latency distributed APIs that hold up at scale.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-xs">
+              <a href="#projects" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-low text-on-surface px-gutter-lg py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Explore portfolio</span>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low/80 px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-outline hover:text-on-surface">
+                <span data-design-text-token="label-md">Distributed Systems</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low/80 px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-outline hover:text-on-surface">
+                <span data-design-text-token="label-md">RAG &amp; LLM Pipelines</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low/80 px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-outline hover:text-on-surface">
+                <span data-design-text-token="label-md">Go &amp; Python</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Timeline Section -->
+      <section id="experience" class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+            <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">01 · Career Timeline</span>
+              <h2 class="text-balance flex flex-col">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                  Career
+                </span>
+                <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">
+                  experience.
+                </span>
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-outline max-w-xs text-pretty">
+                Three years progressing from core API services to distributed backend and AI inference architecture.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8">
+              <ol class="relative border-l border-outline-variant pl-gutter-xl flex flex-col gap-gutter-xl">
+
+                <!-- Role 1 -->
+                <li class="relative">
+                  <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary border-2 border-surface-container-lowest" aria-hidden="true"></span>
+                  <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                      <div>
+                        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Backend &amp; AI Engineer II</h3>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-primary">LatticePay Systems · Bengaluru</p>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">2024 — Present</span>
+                    </div>
+                    <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant list-disc pl-gutter-md">
+                      <li>Re-architected the settlement webhook dispatcher in Go and Kafka, cutting p99 delivery latency from 310ms to 42ms across 12M daily events.</li>
+                      <li>Built an internal RAG-powered dispute-triage service using Python, pgvector, and structured LLM evaluations to automate 64% of manual reviews.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Go</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Python</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Kafka</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">pgvector</span>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Role 2 -->
+                <li class="relative">
+                  <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-outline border-2 border-surface-container-lowest" aria-hidden="true"></span>
+                  <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                      <div>
+                        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Software Engineer, Backend</h3>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Northstar Cloud · Remote</p>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">2023 — 2024</span>
+                    </div>
+                    <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant list-disc pl-gutter-md">
+                      <li>Designed multi-tenant REST and gRPC microservices in Python (FastAPI) supporting 99.98% uptime SLA across enterprise workspaces.</li>
+                      <li>Optimized PostgreSQL composite indexing and query plans, reducing database CPU load by 38% during reporting windows.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Python</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">gRPC</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Docker</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">AWS ECS</span>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Role 3 -->
+                <li class="relative">
+                  <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-outline border-2 border-surface-container-lowest" aria-hidden="true"></span>
+                  <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                      <div>
+                        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Junior Backend Engineer</h3>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Verve Data Systems · Pune</p>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">2022 — 2023</span>
+                    </div>
+                    <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant list-disc pl-gutter-md">
+                      <li>Built automated ETL ingestion workers and schema validation pipelines processing 400GB of daily telemetry logs.</li>
+                      <li>Implemented structured OpenTelemetry tracing and Prometheus alerting across 14 internal services.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Node.js</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">PostgreSQL</span>
+                      <span class="font-label text-label-sm text-outline border border-outline-variant rounded-full px-gutter-sm py-0.5">Prometheus</span>
+                    </div>
+                  </div>
+                </li>
+
+              </ol>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="border-t border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">02 · Selected Systems</span>
+              <h2 class="text-balance flex flex-col">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                  Selected
+                </span>
+                <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">
+                  projects.
+                </span>
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-outline max-w-md text-pretty">
+              Production-grade backend systems, AI inference pipelines, and architecture case studies.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Project 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-outline">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Distributed Rate Limiter</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-outline">Go · Redis Lua · gRPC</p>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Sliding-window and token-bucket rate limiting sidecar enforcing per-tenant quotas across multi-region clusters with atomic Redis Lua scripts.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">45,000 req/s · &lt;3ms p99</span>
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View architecture</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-outline">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Hybrid RAG &amp; Eval Gateway</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-outline">Python · FastAPI · pgvector</p>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Semantic retrieval and LLM routing gateway combining BM25 + vector search, citation verification, and automated latency/faithfulness evals.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">94% retrieval precision</span>
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View architecture</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-outline">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Event-Driven Settlement Ledger</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-outline">Kafka · PostgreSQL · Python</p>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Double-entry financial ledger using the transactional outbox pattern to guarantee exactly-once event publication and auditability.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">99.99% delivery SLA</span>
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View architecture</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change hover:border-outline">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Telemetry Ingestion Pipeline</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-outline">Go · ClickHouse · S3</p>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Zero-allocation log collector batching structured application traces into partitioned ClickHouse tables and compressed S3 cold archives.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">400GB/day · 62% compression</span>
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View architecture</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Skills Section -->
+      <section id="about" class="border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">03 · About &amp; Skills</span>
+              <h2 class="text-balance flex flex-col">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                  Engineering
+                </span>
+                <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">
+                  philosophy.
+                </span>
+              </h2>
+              <blockquote data-design-text-token="body-lg" class="font-display italic text-body-lg text-on-surface-variant text-balance pt-gutter-xs">
+                &#34;Good backend and AI engineering is quiet—it holds up deterministically even when models and traffic scale.&#34;
+              </blockquote>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Over the past three years, I have focused on the critical foundations of software products: predictable data models, idempotent workflows, and observable microservices. Today, I apply that same systems rigor to AI engineering—building reliable RAG pipelines, semantic retrieval layers, and evaluation harnesses around modern LLMs.
+              </p>
+
+              <!-- Compact Core Skills -->
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Core Stack</span>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">Go (Golang)</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">Python &amp; FastAPI</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">RAG &amp; LLM Pipelines</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">pgvector &amp; Embeddings</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">PostgreSQL &amp; Redis</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">Apache Kafka</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">Docker &amp; Kubernetes</span>
+                  <span class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant">OpenTelemetry</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Me Section -->
+      <section id="contact" class="border-t border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Direct Info -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">04 · Contact Me</span>
+                <h2 class="text-balance flex flex-col">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                    Let&#39;s work
+                  </span>
+                  <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">
+                    together.
+                  </span>
+                </h2>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+                Available for backend and AI engineering roles, system architecture consulting, or technical discussions.
+              </p>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">mail</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">shiv.patel@pm.me</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">call</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">+91 98204 11842</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-outline">Bengaluru, India · Remote</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Contact Form -->
+            <div class="lg:col-span-7">
+              <form id="contact-form" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <!-- Name -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Full name</span>
+                    <input type="text" name="name" required placeholder="Your full name" class="w-full rounded-sm border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                  </label>
+
+                  <!-- Phone -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Phone number</span>
+                    <input type="tel" name="phone" inputmode="numeric" placeholder="+91 98204 00000" class="w-full rounded-sm border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                  </label>
+                </div>
+
+                <!-- Email -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Email address</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-outline absolute left-gutter-md pointer-events-none">mail</span>
+                    <input type="email" name="email" required inputmode="email" placeholder="name@company.com" class="w-full rounded-sm border border-outline-variant bg-surface-container pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                  </div>
+                </label>
+
+                <!-- Message -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Message</span>
+                  <textarea name="message" rows="4" required placeholder="Share a brief note about the role, project, or AI/backend challenge..." class="w-full rounded-sm border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"></textarea>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <span id="form-status" class="font-label text-label-md text-primary" role="status" aria-live="polite"></span>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span data-design-text-token="label-lg">Send inquiry</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-outline">
+          © 2026 Shiv Patel · Backend &amp; AI Software Engineer
+        </span>
+        <a href="#hero" class="font-label text-label-md text-outline hover:text-on-surface transition-colors duration-state-change">
+          Back to top ↑
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.textContent = 'Inquiry received — I will reply within 24 hours.';
+          form.reset();
+        });
+      }
+
+      // Swirling orbital & spiral particle-ring background motion (#vortex-bg)
+      const canvas = document.getElementById('vortex-bg');
+      const hero = document.getElementById('hero');
+      if (canvas && canvas.getContext && hero) {
+        const ctx = canvas.getContext('2d');
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+
+        function resize() {
+          const rect = hero.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(rect.width, 320);
+          height = Math.max(rect.height, 360);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Build concentric elliptical particle rings + spiral dust
+        const particles = [];
+        const ringCount = 16;
+        const palette = [
+          [183, 203, 190], // primary sage #B7CBBE
+          [228, 226, 224], // on-surface stone #E4E2E0
+          [141, 146, 141]  // outline slate-ash #8D928D
+        ];
+
+        for (let r = 0; r < ringCount; r++) {
+          const norm = r / (ringCount - 1);
+          const baseRadius = 52 + norm * 340;
+          const countOnRing = Math.floor(16 + norm * 28);
+          const speed = (0.0008 + (1 - norm) * 0.0016) * (r % 2 === 0 ? 1 : 0.85);
+          for (let i = 0; i < countOnRing; i++) {
+            const angle = (i / countOnRing) * Math.PI * 2 + (r * 0.37) + (Math.random() - 0.5) * 0.14;
+            const color = palette[(r + i) % 3 === 0 ? 0 : (i % 4 === 0 ? 1 : 2)];
+            particles.push({
+              radius: baseRadius + (Math.random() - 0.5) * 14,
+              angle: angle,
+              speed: speed,
+              size: (i % 7 === 0 ? 1.8 : 1.05) + (1 - norm) * 0.45,
+              alpha: (0.16 + (1 - norm) * 0.32) * (0.65 + Math.random() * 0.35),
+              trail: i % 5 === 0 ? 0.18 + (1 - norm) * 0.16 : 0,
+              color: color,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        let tick = 0;
+        function drawFrame() {
+          ctx.clearRect(0, 0, width, height);
+
+          const cx = width >= 768 ? width * 0.72 : width * 0.62;
+          const cy = height * 0.52;
+          const tilt = -0.34;
+          const squashY = 0.54;
+
+          // Subtle atmospheric core glow
+          const coreGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 340);
+          coreGlow.addColorStop(0, 'rgba(183, 203, 190, 0.10)');
+          coreGlow.addColorStop(0.42, 'rgba(57, 75, 64, 0.08)');
+          coreGlow.addColorStop(1, 'rgba(13, 14, 13, 0)');
+          ctx.fillStyle = coreGlow;
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(tilt);
+
+          // Faint orbital guide arcs
+          for (let r = 0; r < 6; r++) {
+            const rad = 75 + r * 62;
+            ctx.save();
+            ctx.scale(1, squashY);
+            ctx.beginPath();
+            ctx.arc(0, 0, rad, tick * 0.0004 * (r % 2 === 0 ? 1 : -1), tick * 0.0004 * (r % 2 === 0 ? 1 : -1) + Math.PI * 1.45);
+            ctx.strokeStyle = 'rgba(183, 203, 190, ' + (0.065 - r * 0.008).toFixed(3) + ')';
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Swirling particles & faint orbital streak trails
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (!prefersReduced) {
+              p.angle += p.speed;
+            }
+            const breathe = prefersReduced ? 0 : Math.sin(tick * 0.008 + p.phase) * 2.5;
+            const rad = p.radius + breathe;
+            const x = Math.cos(p.angle) * rad;
+            const y = Math.sin(p.angle) * rad * squashY;
+
+            // Depth-based brightness (front of tilted ring slightly brighter)
+            const depthFactor = 0.65 + 0.35 * Math.sin(p.angle);
+            const a = Math.min(0.65, p.alpha * depthFactor);
+            const rgb = p.color[0] + ',' + p.color[1] + ',' + p.color[2];
+
+            if (p.trail > 0) {
+              const tx = Math.cos(p.angle - p.trail) * rad;
+              const ty = Math.sin(p.angle - p.trail) * rad * squashY;
+              ctx.strokeStyle = 'rgba(' + rgb + ',' + (a * 0.42).toFixed(3) + ')';
+              ctx.lineWidth = p.size * 0.7;
+              ctx.beginPath();
+              ctx.moveTo(tx, ty);
+              ctx.lineTo(x, y);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(x, y, p.size * (0.85 + 0.25 * depthFactor), 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+
+          if (!prefersReduced) {
+            tick += 1;
+            requestAnimationFrame(drawFrame);
+          }
+        }
+
+        drawFrame();
+      }
+    })();
+  </script>
+
+
+</body></html>

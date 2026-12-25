@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-small font-medium text-primary;
+  }
+
+  .tag {
+    @apply rounded-full border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs text-small text-on-surface-variant;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm text-body text-on-surface transition-colors duration-state-change placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
